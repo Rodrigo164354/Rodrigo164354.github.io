@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# O Helper é uma aplicação de página única. Os separadores usam âncoras
+# (#tempo, #noticias, #ferr), por isso não precisam de páginas separadas.
