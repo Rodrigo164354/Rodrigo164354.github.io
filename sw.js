@@ -2,7 +2,7 @@
    Estratégia: rede primeiro (para teres sempre a versão mais recente) e
    cache como reserva, para o site abrir mesmo sem internet.
    Ao publicar alterações, muda a versão em CACHE. */
-const CACHE = 'helper-v16';
+const CACHE = 'helper-v17';
 const PRECACHE = [
   './',
   './index.html',
