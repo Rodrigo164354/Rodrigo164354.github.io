@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="fx">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>Helper — Assistente pessoal para o dia a dia</title>
+<meta name="description" content="Helper: tempo, notícias em direto, câmbios, desporto, lançamentos de jogos, agenda, tarefas e ferramentas com IA num só sítio. Funciona no telemóvel e no computador, sem conta e com os dados guardados no teu aparelho.">
+<meta name="author" content="Helper">
+<meta name="theme-color" content="#eef3f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#060c16" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="index, follow">
+
+<!-- Partilha em redes sociais -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Helper">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:title" content="Helper — Assistente pessoal para o dia a dia">
+<meta property="og:description" content="Tempo, manchetes em direto, câmbios, desporto, lançamentos de jogos, agenda, tarefas e ferramentas com IA num só sítio. Sem conta, sem instalação.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Helper — Assistente pessoal para o dia a dia">
+<meta name="twitter:description" content="Tempo, manchetes em direto, câmbios, desporto, lançamentos de jogos, agenda, tarefas e ferramentas com IA num só sítio. Sem conta, sem instalação.">
+
+<!-- Ícones e app instalável -->
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+
+<!-- Tipografia -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+
+<!-- Estilos -->
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/melhorias.css">
+<link rel="stylesheet" href="assets/css/novidades.css">
+<link rel="stylesheet" href="assets/css/minigames.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+<header class="top"><div class="in">
+  <div class="orb" id="orb" aria-hidden="true"></div>
+  <div class="brand"><h1>Helper<span class="net" id="net" hidden>Offline</span></h1><p id="greet">Olá.</p></div>
+  <div class="clk"><div id="clock">--:--:--</div><div id="date"></div></div>
+  <button class="tbtn arcade" id="btnArcade" type="button" aria-label="Abrir minigames" title="Minigames"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a5 5 0 0 1 5 5v2a3 3 0 0 1-5.4 1.8L15 15H9l-1.6 1.8A3 3 0 0 1 2 15v-2a5 5 0 0 1 5-5zM7 11v3M5.5 12.5h3M16 11.5h.01M18 13.5h.01"/></svg></button>
+  <button class="tbtn" id="btnFind" type="button" aria-label="Pesquisar no site"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"/></svg></button>
+  <button class="tbtn" id="btnTheme" type="button" aria-label="Mudar entre tema claro e escuro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>
+  <button class="tbtn omni" id="btnOmni" type="button" aria-label="Omini-X Frases Alien X" title="Omini-X Frases Alien X"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 6.5h8L12 12l4 5.5H8L12 12z" fill="currentColor"/></svg></button>
+  <button class="tbtn" id="btnSet" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Definições"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></button>
+  <div class="pop" id="pop" hidden role="dialog" aria-modal="true" aria-label="Definições">
+    <b>Definições</b>
+    <label>Idioma <select id="langSel"><option value="pt">Português</option><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option></select></label>
+    <div class="pl2">Aspeto <div class="seg" id="modeSeg"><button type="button" data-m="auto" aria-pressed="true">Automático</button><button type="button" data-m="light" aria-pressed="false">Claro</button><button type="button" data-m="dark" aria-pressed="false">Escuro</button></div></div>
+    <div class="pl2">Cor do tema <div class="sw" id="sw"></div></div>
+        <details class="pdet"><summary>Voz do Helper</summary><div class="pl2">
+      <span class="note" style="margin:0">O Helper está sempre calado. Só fala se ativares a voz aqui.</span>
+      <div class="vrow"><button id="btnVoice" class="off" type="button">Voz desligada</button><button id="btnStop" type="button">Calar agora</button><button id="btnTest" type="button">Testar voz</button></div>
+      <div class="seg" role="group" aria-label="Tipo de voz"><button type="button" data-g="m" aria-pressed="true">Homem</button><button type="button" data-g="f" aria-pressed="false">Mulher</button></div>
+      <label class="chk"><input type="checkbox" id="chkRobot"> Efeito robô</label>
+      <label>Voz do aparelho <select id="vsel"></select></label>
+      <label>Grave ↔ agudo <input type="range" id="pitch" min="0.1" max="1.5" step="0.05"></label>
+      <label>Velocidade <input type="range" id="rate" min="0.6" max="1.3" step="0.05"></label>
+      <label class="chk"><input type="checkbox" id="chkAnyMale"> Permitir voz masculina de outro idioma (a pronúncia em português é pior)</label>
+      <p class="note" id="vinfo" style="margin:0"></p>
+    </div></details>
+        <label>O teu nome <input id="nameIn" class="nm" placeholder="Como te chamas?" autocomplete="off" aria-label="O teu nome"></label>
+    <label>Estilo <select id="uiSel"><option value="fx">Futurista</option><option value="classic">Clássico</option></select></label>
+    <div class="pl2">Lembretes <button id="notifBtn" type="button">Ativar notificações</button><span class="note" id="notifNote" style="margin:0"></span></div>
+    <details class="pdet"><summary>Código das definições</summary>
+      <p class="note" style="margin:0 0 6px">Copia o código para passares as tuas definições (idioma, cores, estilo, texto, cartões, equipa e localidades) a outro aparelho ou a um amigo. Não inclui tarefas, agenda nem notas.</p>
+      <textarea id="cfgTxt" rows="3" aria-label="Código das definições"></textarea>
+      <div class="vrow"><button id="cfgGen" type="button">Gerar código</button><button id="cfgApply" type="button">Aplicar código</button></div>
+      <p class="note" id="cfgNote" style="margin:6px 0 0"></p>
+    </details>
+    <details class="pdet"><summary>Cartões do Início</summary><div class="hwbox" id="hwBox"></div></details>
+    <label>Tamanho do texto <select id="fsSel"><option value="15">Pequeno</option><option value="16">Normal</option><option value="18">Grande</option><option value="20">Muito grande</option></select></label>
+    <div class="pl2">Partilhar com amigos <span class="note" style="margin:0">Basta enviares-lhes o endereço desta página. Não precisam de conta nem de instalar nada.</span></div>
+  </div>
+
+</div></header>
+<main class="wrap" id="conteudo">
+
+<section class="card hero">
+  <form class="search" id="form">
+    <input id="q" autocomplete="off" placeholder="Pergunta o que quiseres ao Helper..." aria-label="Pergunta">
+    <button class="micbtn" id="btnMic" type="button" aria-label="Falar em vez de escrever" title="Falar em vez de escrever"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg></button>
+    <button class="primary" id="go">Perguntar</button>
+    <a class="btn" id="web" href="https://duckduckgo.com/" target="_blank" rel="noopener">Pesquisar na web</a>
+  </form>
+  <div class="chips" id="chips"></div>
+  <div class="chips" id="recent" role="group" aria-label="Perguntas recentes"></div>
+  <details class="more"><summary>Mais opções de IA</summary>
+  <div class="chips aibar" id="ais"></div>
+  <details class="cmp"><summary>Comparar as respostas das outras IAs</summary>
+    <p class="note" id="cmpNote">Os sites das outras IAs não deixam ser abertos aqui dentro nem partilhar as respostas com esta página. Abre-as com os botões acima, copia as respostas e cola-as aqui. O Helper compara-as.</p>
+    <textarea id="cmpIn" rows="5" placeholder="Cola aqui as respostas, com o nome de cada IA antes de cada uma..." aria-label="Respostas das outras IAs"></textarea>
+    <div class="row"><button class="primary" id="cmpGo" type="button">Comparar</button></div>
+    <div id="cmpAns" class="ansbox" aria-live="polite"></div>
+  </details>
+  <details class="cmp" id="multiBox" hidden><summary>Perguntar a várias IAs gratuitas ao mesmo tempo (experimental)</summary>
+    <p class="note">Usa o Puter, que dá acesso grátis a vários modelos sem chave. Na primeira vez abre-se uma janela para iniciares sessão numa conta Puter gratuita. A pergunta vai para esses serviços.</p>
+    <input id="multiModels" value="gpt-5-nano, claude-sonnet-4-5, gemini-2.5-flash, grok-3-mini" aria-label="Modelos separados por vírgulas" style="width:100%">
+    <div class="row" style="margin-top:8px"><button class="primary" id="multiGo" type="button">Perguntar a todas</button><button id="multiCmp" type="button" hidden>Comparar com o Helper</button></div>
+    <div id="multiOut"></div><div id="multiAns" class="ansbox" aria-live="polite"></div>
+  </details>
+
+  </details>
+
+  <div id="ans" aria-live="polite"></div>
+  <p class="note" id="aiNote" hidden>A IA não está disponível nesta página. Podes sempre usar «Pesquisar na web».</p>
+  <p class="note">O Helper responde com o conhecimento de uma IA e pode não ter dados em tempo real. Para isso vê os separadores abaixo ou usa «Pesquisar na web».</p>
+</section>
+
+<details class="staleInfo"><summary>Nota sobre os dados em direto e as listas</summary><p class="note">As listas de lançamentos, lives e ofertas são de outubro de 2026 e podem estar desatualizadas. Confirma sempre as datas nas fontes. O tempo, as notícias, o desporto e os câmbios são pedidos em direto quando há ligação.</p></details>
+
+<div class="tabs" role="tablist" aria-label="Separadores do Helper">
+  <button role="tab" data-t="home" aria-selected="true">Início</button>
+  <button role="tab" data-t="tempo" aria-selected="false">Tempo</button>
+  <button role="tab" data-t="mundo" aria-selected="false">Horas</button>
+  <button role="tab" data-t="noticias" aria-selected="false">Notícias</button>
+  <button role="tab" data-t="desporto" aria-selected="false">Desporto</button>
+  <span class="tabsep" aria-hidden="true"></span>
+  <button role="tab" data-t="jogos" aria-selected="false">Lançamentos</button>
+  <button role="tab" data-t="upd" aria-selected="false">Atualizações</button>
+  <button role="tab" data-t="gratis" aria-selected="false">Jogos grátis</button>
+  <button role="tab" data-t="mini" aria-selected="false">Arcade</button>
+  <span class="tabsep" aria-hidden="true"></span>
+  <button role="tab" data-t="pc" aria-selected="false">Dispositivos</button>
+  <button role="tab" data-t="ferr" aria-selected="false">Ferramentas</button>
+  <button role="tab" data-t="nov" aria-selected="false">Novidades</button>
+  <button role="tab" data-t="fin" aria-selected="false">Finanças</button>
+  <button role="tab" data-t="ferrj" aria-selected="false">Ferramentas jogos</button>
+</div>
+
+<section class="card panel" id="p-home" role="tabpanel"><div class="ph"><h2>Resumo de hoje</h2><div class="phr"><button id="homeShare" type="button">Partilhar resumo</button><button id="homeRead">Ler resumo</button></div></div><div id="c-welcome"></div>
+  <form class="qa" id="qaForm"><input id="qaIn" placeholder="Adicionar depressa: tarefa, nota ou compromisso..." aria-label="Adicionar depressa" autocomplete="off"><select id="qaType" aria-label="Tipo"><option value="t">Tarefa</option><option value="n">Nota</option><option value="e">Compromisso hoje</option></select><button class="primary" type="submit">Adicionar</button><span id="qaNote" class="note" style="margin:0" aria-live="polite"></span></form>
+  <div id="c-today"></div>
+  <div id="c-week"></div>
+  <div class="dashbar"><span class="note">O essencial do teu dia</span><button id="homeMore" type="button" aria-expanded="false">Ver todos os cartões</button></div>
+  <div class="dash" id="c-home"></div>
+  <div id="c-saved"></div></section>
+<section class="card panel" id="p-tempo" role="tabpanel" hidden><div class="ph"><h2 id="h-tempo">Tempo</h2><button class="rd" data-r="tempo">Ler em voz alta</button></div><div id="c-tempo"></div>
+  <div class="wxtools">
+    <div class="wxsearch">
+      <input id="wlIn" placeholder="Procurar localidade (ex.: Coimbra, Londres...)" aria-label="Procurar localidade" autocomplete="off">
+      <button class="primary" id="wlSearch" type="button">Procurar</button>
+      <button id="wlGeo" type="button" title="Usar a localização deste aparelho">📍 Usar a minha localização</button>
+    </div>
+    <div id="wlResults" class="wlres" aria-live="polite"></div>
+    <p class="note" id="wlNote"></p>
+  </div>
+  <div id="airBox" class="airbox" aria-live="polite"></div></section>
+<section class="card panel" id="p-mundo" role="tabpanel" hidden>
+  <div class="ph"><h2>Horas pelo mundo</h2><button class="rd" data-r="mundo">Ler em voz alta</button></div>
+  <p class="note" style="margin-top:0">Vê a hora em vários países e compara fusos horários. Tudo é calculado neste aparelho, sem enviar nada para fora.</p>
+  <div class="mznow">
+    <div>
+      <span class="mzkicker">A tua hora local</span>
+      <b id="mzLocalTime">--:--:--</b>
+      <span id="mzLocalDate" class="mzdate"></span>
+    </div>
+    <div class="mznowmeta">
+      <span class="tag" id="mzLocalZone">—</span>
+      <span class="tag" id="mzLocalOffset">—</span>
+    </div>
+  </div>
+  <div class="mzadd">
+    <label class="field" style="flex:2 1 260px">Adicionar país ou cidade
+      <input id="mzSearch" type="search" placeholder="Ex.: Japão, Luanda, Nova Iorque..." aria-label="Procurar cidade ou país" autocomplete="off">
+    </label>
+    <div id="mzHits" class="mzhits" aria-live="polite" aria-label="Sugestões de cidades"></div>
+  </div>
+  <div class="ph subhead"><h2 class="subh">Os meus relógios</h2><button id="mzReset" type="button" class="mini">Repor predefinidos</button></div>
+  <div id="mzGrid" class="mzgrid"></div>
+  <p class="note" id="mzNote"></p>
+  <div class="mzconvbox">
+    <div class="ph subhead"><h2 class="subh">Converter uma hora</h2><button id="mzNow" type="button" class="mini">Usar a hora atual</button></div>
+    <div class="mzconv">
+      <label class="field">Data <input id="mzDate" type="date"></label>
+      <label class="field">Hora <input id="mzTime" type="time"></label>
+      <label class="field">Hora de origem <select id="mzFrom" aria-label="Fuso de origem"></select></label>
+    </div>
+    <div id="mzConvOut" class="mzres" aria-live="polite"></div>
+  </div>
+</section>
+<section class="card panel" id="p-noticias" role="tabpanel" hidden>
+  <div class="ph"><h2>Notícias</h2><button class="rd" data-r="noticias">Ler em voz alta</button></div>
+  <div class="seg sub" role="group" aria-label="Tipo de notícias"><button type="button" data-ns="geral" aria-pressed="true">Portugal e mundo</button><button type="button" data-ns="jogos" aria-pressed="false">Jogos</button><button type="button" data-ns="porjogo" aria-pressed="false">Por jogo</button></div>
+  <div id="ns-geral">
+    <div class="seg sub ntopics" id="newsCountries" role="group" aria-label="País das notícias"></div>
+    <div class="seg sub ntopics" id="newsTopics" role="group" aria-label="Tema das notícias">
+      <button type="button" data-nt="geral" aria-pressed="true">Geral</button>
+      <button type="button" data-nt="pt" aria-pressed="false">País</button>
+      <button type="button" data-nt="mundo" aria-pressed="false">Mundo</button>
+      <button type="button" data-nt="negocios" aria-pressed="false">Negócios</button>
+      <button type="button" data-nt="tecnologia" aria-pressed="false">Tecnologia</button>
+      <button type="button" data-nt="ciencia" aria-pressed="false">Ciência</button>
+      <button type="button" data-nt="saude" aria-pressed="false">Saúde</button>
+      <button type="button" data-nt="desporto" aria-pressed="false">Desporto</button>
+    </div>
+    <div id="c-noticias"></div>
+  </div>
+  <div id="ns-jogos" hidden><div id="c-lives"></div><h3 class="mt">Notícias de jogos</h3><div id="c-gnews"></div></div>
+  <div id="ns-porjogo" hidden>
+    <div class="row" style="margin-top:4px"><input id="gq" placeholder="Pesquisar um jogo (ex.: Brawl Stars)..." aria-label="Pesquisar um jogo" autocomplete="off"><button class="primary" id="gGo" type="button">Pesquisar</button></div>
+    <div class="gcards" id="gcards"></div>
+    <div id="c-porjogo"><p class="note">Escolhe um jogo ou escreve o nome.</p></div>
+    <div id="c-social"></div><div id="c-reddit"></div>
+  </div>
+</section>
+<section class="card panel" id="p-desporto" role="tabpanel" hidden><div class="ph"><h2>Desporto</h2><button class="rd" data-r="desporto">Ler em voz alta</button></div>
+  <div class="locs spsports" id="spSports" role="group" aria-label="Modalidade"></div>
+  <div class="locs spcountries" id="spCountries" role="group" aria-label="País do desporto"></div>
+  <div class="locs" id="spPills"></div>
+  <div class="spbar"><input id="spq" placeholder="Procurar equipa (ex.: Académica, Barcelona)..." aria-label="Procurar equipa" aria-describedby="spHint" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="spTeamHits" aria-expanded="false"><label>A minha equipa <select id="spfav" aria-label="A minha equipa"></select></label><label class="chk"><input type="checkbox" id="spOnlyFav"> Só a minha equipa</label></div>
+  <p class="note" id="spHint">Procura qualquer equipa, incluindo clubes pequenos, e abre os resultados e os próximos jogos dessa equipa. As modalidades com dados em direto aparecem nos botões acima.</p>
+  <div id="spTeamHits" class="teamhits" role="listbox" aria-label="Equipas encontradas"></div>
+  <div id="c-desporto"></div></section>
+<section class="card panel" id="p-jogos" role="tabpanel" hidden>
+  <div class="ph"><h2>Videojogos: lançamentos</h2><div class="phr"><button class="rd" data-r="jogos">Ler em voz alta</button></div></div>
+  <div class="seg flt" id="relF" role="group" aria-label="Plataforma"><button type="button" data-f="all" aria-pressed="true">Todas</button><button type="button" data-f="ps" aria-pressed="false">PlayStation</button><button type="button" data-f="xb" aria-pressed="false">Xbox</button><button type="button" data-f="nx" aria-pressed="false">Nintendo</button><button type="button" data-f="pc" aria-pressed="false">PC</button></div>
+  <div class="mnav"><button type="button" id="mprev">‹ Anterior</button><select id="msel" aria-label="Mês"></select><button type="button" id="mnext">Seguinte ›</button><button type="button" id="mhoje">Este mês</button></div>
+  <div id="c-jogos"></div>
+  <div class="pager" id="pager"><button type="button" id="pgprev">‹ Página anterior</button><span id="pginfo" class="note" style="margin:0"></span><button type="button" id="pgnext">Página seguinte ›</button></div>
+  <div id="c-jnote"></div>
+</section>
+<section class="card panel" id="p-upd" role="tabpanel" hidden><div class="ph"><h2>Atualizações de consolas e jogos</h2><button class="rd" data-r="upd">Ler em voz alta</button></div><div class="seg flt" id="updF" role="group" aria-label="Plataforma"><button type="button" data-f="all" aria-pressed="true">Todas</button><button type="button" data-f="ps" aria-pressed="false">PlayStation</button><button type="button" data-f="xb" aria-pressed="false">Xbox</button><button type="button" data-f="nx" aria-pressed="false">Nintendo</button><button type="button" data-f="pc" aria-pressed="false">PC</button></div>
+  <div id="c-upd"></div></section>
+<section class="card panel" id="p-gratis" role="tabpanel" hidden><div class="ph"><h2>Jogos grátis</h2><button class="rd" data-r="gratis">Ler em voz alta</button></div><div id="c-gratis"></div></section>
+<section class="card panel" id="p-mini" role="tabpanel" hidden>
+  <div class="ph"><h2>Arcade do Helper</h2><button class="rd" data-r="mini">Ler em voz alta</button></div>
+  <div class="seg sub mgmenu" id="mgMenu" role="group" aria-label="Escolher jogo do arcade">
+    <button type="button" data-mg="dino" aria-pressed="true" title="Corrida do Helper">🤖 Corrida</button>
+    <button type="button" data-mg="fight" aria-pressed="false" title="Luta do Helper">🥊 Luta</button>
+    <button type="button" data-mg="snake" aria-pressed="false" title="Jogo da serpente">🐍 Serpente</button>
+    <button type="button" data-mg="mem" aria-pressed="false" title="Jogo da memória">🧠 Memória</button>
+    <button type="button" data-mg="rps" aria-pressed="false" title="Pedra, papel e tesoura">✊ Pedra, papel e tesoura</button>
+    <button type="button" data-mg="react" aria-pressed="false" title="Teste de reação">⚡ Reação</button>
+    <button type="button" data-mg="quiz" aria-pressed="false" title="Quiz rápido">🎯 Quiz</button>
+    <button type="button" data-mg="guess" aria-pressed="false" title="Adivinha o número">🔢 Adivinha</button>
+    <button type="button" data-mg="simon" aria-pressed="false" title="Sequência de cores">🎨 Simon</button>
+    <button type="button" data-mg="space" aria-pressed="false" title="Defesa espacial">🚀 Espaço</button>
+    <button type="button" data-mg="dice" aria-pressed="false" title="Dados rápidos">🎲 Dados</button>
+  </div>
+  <div class="mgtools"><button type="button" id="mgSurprise">🎲 Jogo surpresa</button><button type="button" id="mgClearRec">Limpar recordes</button></div>
+  <details class="mgrec"><summary>Os meus recordes</summary><div id="mgRecords"></div></details>
+  <div id="c-mini"></div>
+</section>
+<section class="card panel" id="p-pc" role="tabpanel" hidden>
+  <div class="ph"><h2>Atualizações dos dispositivos</h2><button class="rd" data-r="pc">Ler em voz alta</button></div>
+  <details class="card" id="dvBox" style="margin-bottom:12px;box-shadow:none">
+    <summary>Adicionar dispositivo</summary>
+    <div class="row wrap" style="margin-top:12px"><input id="dvCat" placeholder="Procurar um modelo (ex.: iPhone 15, PS5, Galaxy S24...)" aria-label="Procurar modelo" autocomplete="off"><button id="dvCatGo" type="button">Procurar</button></div>
+    <div id="dvCatOut" class="devcat" aria-live="polite"></div>
+    <p class="note" style="margin:0 0 10px">Escolhe um modelo da lista ou preenche à mão em baixo.</p>
+    <div class="row wrap"><input id="dvNome" placeholder="Nome (ex.: Telemóvel da Ana)" aria-label="Nome do dispositivo"><select id="dvTipo" aria-label="Tipo de dispositivo"><option value="pc">Portátil ou PC</option><option value="tel">Telemóvel</option><option value="tab">Tablet</option><option value="con">Consola</option><option value="rot">Router</option><option value="out">Outro</option></select></div>
+    <div class="row wrap"><input id="dvModelo" placeholder="Marca e modelo (ex.: Samsung Galaxy S24)" aria-label="Marca e modelo"><input id="dvSo" placeholder="Sistema (opcional)" aria-label="Sistema"><button class="primary" id="dvAdd" type="button">Adicionar</button></div>
+  </details>
+  <div class="seg flt" id="dvF" role="group" aria-label="Filtrar dispositivos"><button type="button" data-df="all" aria-pressed="true">Todos</button><button type="button" data-df="pc" aria-pressed="false">💻 Portáteis</button><button type="button" data-df="tel" aria-pressed="false">📱 Telemóveis</button><button type="button" data-df="tab" aria-pressed="false">📟 Tablets</button><button type="button" data-df="con" aria-pressed="false">🎮 Consolas</button><button type="button" data-df="rot" aria-pressed="false">📶 Routers</button><button type="button" data-df="out" aria-pressed="false">🔧 Outros</button></div>
+  <div id="c-pc"></div>
+</section>
+<section class="card panel" id="p-ferr" role="tabpanel" hidden>
+  <div class="card" style="margin-bottom:16px">
+    <div class="ph"><h2>Agenda</h2><button id="agRead">Ler próximos compromissos</button></div>
+    <div class="calh"><button type="button" id="cprev" aria-label="Mês anterior">‹</button><b id="ctitle"></b><button type="button" id="cnext" aria-label="Mês seguinte">›</button><button type="button" id="ctoday">Hoje</button></div>
+    <div class="cgrid" id="cgrid"></div>
+    <div class="row wrap ttools"><input id="evSearch" type="search" placeholder="Procurar compromissos" aria-label="Procurar compromissos"><button id="evCopy" type="button">Copiar próximos</button></div>
+    <div id="evResults" class="note" aria-live="polite"></div>
+    <h3 class="mt" id="dayt"></h3>
+    <ul class="t" id="dayev"></ul>
+    <div class="row wrap"><input id="evt" placeholder="Novo compromisso..." aria-label="Compromisso"><input id="evd" type="date" aria-label="Data"><input id="evh" type="time" aria-label="Hora"><button id="evadd">Adicionar</button></div>
+    <div class="row wrap"><input id="agq" placeholder="Pergunta à agenda: quais são as minhas próximas tarefas?" aria-label="Pergunta à agenda"><button class="primary" id="agask">Perguntar</button></div>
+    <div id="agans" class="ansbox" aria-live="polite"></div>
+    <p class="note">A agenda e as tarefas ficam guardadas só neste navegador e neste aparelho.</p>
+  </div>
+  <div class="grid">
+    <div><h2>Tarefas</h2>
+      <div class="row wrap"><input id="tin" placeholder="Nova tarefa..." autocomplete="off" aria-label="Nova tarefa"><input id="tdue" type="date" aria-label="Prazo (opcional)"><button id="tadd">Adicionar</button></div>
+      <div class="row wrap ttools"><input id="tSearch" type="search" placeholder="Procurar tarefas" aria-label="Procurar tarefas"><div class="seg sub" id="tFilter" role="group" aria-label="Filtrar tarefas"><button type="button" data-tf="all" aria-pressed="true">Todas</button><button type="button" data-tf="todo" aria-pressed="false">Por fazer</button><button type="button" data-tf="done" aria-pressed="false">Feitas</button></div></div>
+      <ul class="t" id="tasks"></ul>
+      <div class="row" style="margin-top:8px;align-items:center;flex-wrap:wrap"><button id="tClear" type="button">Limpar concluídas</button><button id="tSort" type="button">Ordenar por prazo</button><button id="tCopy" type="button">Copiar tarefas</button><span id="tCount" class="note" style="margin:0"></span></div></div>
+    <div><h2>Temporizador</h2>
+      <div id="tout">0:00</div>
+      <div class="chips tm"><button type="button" data-tm="5">5 min</button><button type="button" data-tm="10">10 min</button><button type="button" data-tm="25">25 min (foco)</button><button type="button" data-tm="45">45 min</button></div>
+      <div class="row"><input id="tmin" type="number" min="1" value="10" aria-label="Minutos" style="max-width:90px"><button id="tstart">Iniciar (min)</button><button id="tstop">Parar</button></div></div>
+  </div>
+  <div class="toolnav" id="toolNav" role="group" aria-label="Categorias de ferramentas"></div>
+  <div class="grid" id="toolsMore" style="margin-top:16px">
+    <div class="card"><h2>Notas rápidas</h2><div class="row wrap ttools"><input id="notesSearch" type="search" placeholder="Procurar nas notas" aria-label="Procurar nas notas"><span id="notesMeta" class="note" style="margin:0"></span></div><textarea id="notes" rows="6" placeholder="Escreve aqui..." aria-label="Notas rápidas"></textarea><div class="row wrap"><button id="notesCopy" type="button">Copiar</button><button id="notesClear" type="button">Limpar</button><button id="notesStamp" type="button">Inserir data</button></div></div>
+    <div class="card"><h2>Contagens decrescentes</h2><div class="row wrap"><input id="cdName" placeholder="Nome (ex.: Férias)" aria-label="Nome"><input id="cdDate" type="date" aria-label="Data"><button id="cdAdd" class="primary" type="button">Adicionar</button></div><ul class="t" id="cdList"></ul></div>
+    <div class="card"><h2>Hábitos</h2><div class="row"><input id="habIn" placeholder="Novo hábito..." aria-label="Novo hábito" autocomplete="off"><button id="habAdd" class="primary" type="button">Adicionar</button></div><div id="habList"></div></div>
+        <div class="card"><h2>Cronómetro</h2><div id="swOut" class="big" style="font-size:2.4rem">00:00.0</div><div class="row"><button id="swGo" class="primary" type="button">Iniciar</button><button id="swLap" type="button">Volta</button><button id="swReset" type="button">Repor</button></div><ol id="swLaps" class="note" style="margin:6px 0 0;padding-left:22px"></ol></div>
+    <div class="card"><h2>Lista de compras</h2><div class="row"><input id="shopIn" placeholder="Adicionar item..." aria-label="Item da lista de compras" autocomplete="off"><button id="shopAdd" class="primary" type="button">Adicionar</button></div><ul class="t" id="shopList"></ul><div class="row" style="margin-top:8px"><button id="shopCopy" type="button">Copiar lista</button><button id="shopClear" type="button">Limpar comprados</button></div></div>
+    <div class="card"><h2>Divisor de contas</h2><div class="row wrap"><input id="billTot" inputmode="decimal" placeholder="Total (€)" aria-label="Total da conta" style="max-width:120px"><input id="billN" type="number" min="1" value="2" aria-label="Número de pessoas" style="max-width:90px"><input id="billTip" type="number" min="0" value="0" aria-label="Gorjeta em percentagem" style="max-width:90px"></div><p class="note" style="margin:0">Total, pessoas e gorjeta (%).</p><div id="billOut" class="ansbox" aria-live="polite"></div></div>
+    <div class="card"><h2>Decisor</h2><textarea id="dcList" rows="3" placeholder="Opções, uma por linha (ex.: nomes ou sítios para jantar)" aria-label="Opções para sortear"></textarea><div class="row wrap"><button id="dcGo" class="primary" type="button">Sortear</button><button id="dcCoin" type="button">Moeda</button><button id="dcD6" type="button">Dado 6</button><button id="dcD20" type="button">Dado 20</button></div><div id="dcOut" class="ansbox" aria-live="polite"></div></div>
+    <div class="card"><h2>Palavras-passe</h2><div class="row wrap" style="align-items:center"><input id="pwLen" type="range" min="8" max="40" value="16" aria-label="Tamanho" style="max-width:160px"><span id="pwLenV" class="note" style="margin:0">16</span><label class="chk"><input type="checkbox" id="pwSym" checked> Símbolos</label></div><div class="row"><input id="pwOut" readonly aria-label="Palavra-passe gerada"><button id="pwGen" class="primary" type="button">Gerar</button><button id="pwCopy" type="button">Copiar</button></div><p class="note" style="margin:0">Gerada neste aparelho, não é enviada para lado nenhum.</p></div>
+    <div class="card"><h2>Conversor</h2><div class="row wrap"><select id="cvCat" aria-label="Categoria"><option>Comprimento</option><option>Peso</option><option>Volume</option><option>Velocidade</option><option>Temperatura</option></select><input id="cvIn" value="1" inputmode="decimal" aria-label="Valor" style="max-width:110px"></div><div class="row wrap"><select id="cvFrom" aria-label="De"></select><select id="cvTo" aria-label="Para"></select></div><div id="cvOut" class="ansbox" aria-live="polite"></div></div>
+    <div class="card"><h2>Calculadora</h2><div class="row"><input id="calcIn" placeholder="Ex.: 12*(3+4) ou 20% de 150" aria-label="Calculadora" autocomplete="off"><button id="calcGo" class="primary" type="button">=</button></div><div id="calcOut" class="ansbox" aria-live="polite"></div></div>
+    <div class="card"><h2>Cópia de segurança</h2><p class="note" style="margin-top:0">As tuas tarefas, agenda, notas e definições ficam só neste aparelho. Copia-as aqui para as passares para outro aparelho.</p><textarea id="bkText" rows="3" placeholder="Cola aqui os dados para restaurar..." aria-label="Dados da cópia de segurança"></textarea><div class="row wrap"><button id="bkCopy" type="button">Copiar dados</button><button id="bkFile" type="button">Guardar ficheiro</button><label class="btn" for="bkInput">Ler ficheiro</label><input id="bkInput" type="file" accept="application/json,.json" hidden><button id="bkRestore" type="button">Restaurar</button></div><p class="note" id="bkNote"></p></div>
+  </div>
+</section>
+<section class="card panel" id="p-nov" role="tabpanel" hidden>
+  <div class="ph"><h2>Novidades</h2></div>
+  <p class="note" style="margin-top:0">Ferramentas novas que funcionam no navegador: traduzir, consultar o dicionário, ler feeds RSS, calcular o IMC e comprimir imagens.</p>
+  <div class="grid" id="novGrid"></div>
+</section>
+<section class="card panel" id="p-fin" role="tabpanel" hidden>
+  <div class="ph"><h2>Finanças pessoais</h2></div>
+  <p class="note" style="margin-top:0">Regista receitas e despesas para veres o saldo do mês. Os dados ficam guardados só neste navegador e neste aparelho.</p>
+  <div id="finApp"></div>
+</section>
+<section class="card panel" id="p-ferrj" role="tabpanel" hidden>
+  <div class="ph"><h2>Ferramentas jogos</h2></div>
+  <div class="seg" id="fjNav" role="group" aria-label="Páginas de Ferramentas jogos"><button type="button" data-pg="omni" aria-pressed="true">Omini-X Frases Alien X</button></div>
+  <div id="pg-omni" style="margin-top:16px">
+    <h3 class="mt" style="margin-top:0">Omini-X Frases Alien X</h3>
+    <p class="note">A numeração está invertida: a frase 50 passou a 1, a 49 a 2, e assim por diante. Usa o botão «Copiar» ao lado de cada frase. Para trocar por outras frases, cola-as abaixo.</p>
+    <textarea id="ofIn" rows="5" placeholder="Cola aqui as frases..." aria-label="Frases para carregar"></textarea>
+    <div class="row wrap"><button class="primary" id="ofLoad" type="button">Carregar frases</button><button id="ofAll" type="button">Copiar todas</button><button id="ofClear" type="button">Limpar</button><span class="note" id="ofCount" style="margin:0;align-self:center"></span></div>
+    <ul class="t" id="ofList"></ul>
+  </div>
+</section>
+</main>
+
+<button class="fab" id="toTop" type="button" hidden aria-label="Voltar ao topo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<div class="ovl" id="ovl" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Pesquisar no site"><input id="gs" placeholder="Pesquisar no site: notícias, jogos, equipas, dispositivos..." autocomplete="off" aria-label="Pesquisar no site"><div id="gsr"></div><p class="note">Atalhos: Ctrl+K ou «/» para abrir, Esc para fechar.</p></div></div>
+
+<div class="ovl" id="shareOv" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Partilhar resumo"><h2 style="margin:0 0 8px">Partilhar resumo</h2><textarea id="shareTxt" rows="9" aria-label="Resumo para partilhar"></textarea><div class="row wrap"><button class="primary" id="shareCopy" type="button">Copiar</button><button id="shareLink" type="button">Copiar link desta página</button><button id="shareNative" type="button" hidden>Partilhar…</button><button id="shareClose" type="button">Fechar</button></div><p class="note" id="shareNote"></p><p class="note" style="margin:0">O link abre este separador no Helper. Quem o receber não precisa de conta nem de instalar nada.</p></div></div>
+
+<div class="ovl" id="mapOv" hidden><div class="box mapbox" role="dialog" aria-modal="true" aria-label="Todos os separadores do Helper">
+  <div class="ph"><h2>Todos os separadores</h2><button type="button" id="mapClose">Fechar</button></div>
+  <p class="note" style="margin-top:0">Escolhe o que queres abrir. Também podes usar Ctrl+K para pesquisar em todo o site.</p>
+  <div class="qgrid qgrid-map" id="mapGrid"></div>
+</div></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<noscript>
+  <div style="max-width:640px;margin:40px auto;padding:20px;border:1px solid #d3e0ee;border-radius:16px;font-family:system-ui,sans-serif">
+    <h2 style="margin-top:0">O Helper precisa de JavaScript</h2>
+    <p>Este site é uma aplicação que corre no teu navegador. Ativa o JavaScript para o usar.</p>
+  </div>
+</noscript>
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/extras.js" defer></script>
+<script src="assets/js/dados.js" defer></script>
+<script src="assets/js/ferramentas.js" defer></script>
+<script src="assets/js/novidades.js" defer></script>
+<script src="assets/js/financas.js" defer></script>
+<script src="assets/js/minigames.js" defer></script>
+<script src="assets/js/router.js" defer></script>
+<script src="assets/js/ui.js" defer></script>
+</body>
+</html>
