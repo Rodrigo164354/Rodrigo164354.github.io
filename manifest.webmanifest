@@ -1,0 +1,28 @@
+{
+  "name": "Helper — Assistente pessoal",
+  "short_name": "Helper",
+  "description": "Tempo, notícias, desporto, lançamentos de jogos, agenda, tarefas e ferramentas úteis num só sítio.",
+  "lang": "pt-PT",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#060c16",
+  "theme_color": "#060c16",
+  "categories": ["productivity", "news", "utilities"],
+  "icons": [
+    {
+      "src": "assets/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
